@@ -8,7 +8,7 @@
    becomes "Multi Head Drilling SPM").
    ========================================================= */
 
-const projects = [
+export const projects = [
   { image: "assets/projects/assembly-line-automation.jpg", title: "Assembly Line Automation with Conveyor", category: ["automation","assembly"] },
   { image: "assets/projects/functional-testing-data-logging.jpg", title: "Functional Testing with Data Logging and Barcode Printing SPM", category: ["testing","automation"] },
   { image: "assets/projects/leak-testing-spm.jpg", title: "Leak Testing SPM for Fuel Tank and Muffler", category: ["testing"] },
@@ -34,7 +34,7 @@ const projects = [
 
 /* Generate a human-readable title from a filename, e.g.
    "multi-head-drilling-spm.jpg" -> "Multi Head Drilling SPM" */
-function titleFromFilename(file){
+export function titleFromFilename(file){
   const base = file.split("/").pop().replace(/\.[a-z0-9]+$/i,"");
   return base.split(/[-_]+/)
     .map(w => w.charAt(0).toUpperCase() + w.slice(1))
@@ -42,7 +42,7 @@ function titleFromFilename(file){
 }
 
 /* Resolve a project's display title (manual or generated) */
-function projectTitle(p){
+export function projectTitle(p){
   if(p.title && p.title.trim()) return p.title;
   return titleFromFilename(p.image);
 }

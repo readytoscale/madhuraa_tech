@@ -2,6 +2,8 @@
    MADHURAA TECH — Main JS
    Pure vanilla JavaScript. No dependencies.
    ========================================================= */
+import { projects, projectTitle } from "./projects.js";
+
 (function(){
   "use strict";
 
