@@ -308,7 +308,23 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 /* ---------- Leadership ---------- */
 .leadership{background:var(--bg-soft)}
 .leadership-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.photo-frame{aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#1a1f3a,#2721A6);position:relative;box-shadow:var(--shadow)}
+.photo-frame {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background: #f5f6fa;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  display: block;
+}
 .photo-frame img{width:100%;height:100%;object-fit:cover}
 .photo-frame.placeholder::after{
   content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
