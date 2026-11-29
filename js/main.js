@@ -1,13 +1,16 @@
 /* =========================================================
-   MADHURAA TECH — Main JS
-   Pure vanilla JavaScript. No dependencies.
+   MADHURAA TECH — Main app logic (page-aware)
    ========================================================= */
 import { projects, projectTitle } from "./projects.js";
+import { mountLayout } from "./layout.js";
 
 (function(){
   "use strict";
 
-  /* ---------- Data ---------- */
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+  /* ---------- Shared data ---------- */
   const capabilities = [
     {n:"01", t:"Low Cost Automation", d:"Affordable automation solutions that increase output without heavy capital investment.", icon:"automation"},
     {n:"02", t:"Special Purpose Machines", d:"Custom SPM built for specific operations with PLC and SCADA integration.", icon:"spm"},
@@ -104,7 +107,6 @@ import { projects, projectTitle } from "./projects.js";
   /* ---------- Helpers ---------- */
   const $ = (s,el)=> (el||document).querySelector(s);
   const $$ = (s,el)=> Array.from((el||document).querySelectorAll(s));
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function imgCard(src, alt, label, cls){
     const wrap = document.createElement("div");
@@ -118,116 +120,221 @@ import { projects, projectTitle } from "./projects.js";
     return wrap;
   }
 
-  /* ---------- Render capabilities ---------- */
-  function renderCapabilities(){
-    const grid = $("#capabilitiesGrid"); if(!grid) return;
-    grid.innerHTML = "";
-    capabilities.forEach(c=>{
-      const a = document.createElement("article");
-      a.className = "cap-card reveal";
-      a.innerHTML = `<div class="cap-num">${c.n}</div>
-        <div class="cap-icon">${icons[c.icon]||icons.tech}</div>
-        <h3>${c.t}</h3><p>${c.d}</p>`;
-      grid.appendChild(a);
+  /* ---------- Reveal on scroll ---------- */
+  let revealObs;
+  function observeReveal(){
+    if(!revealObs){
+      revealObs = new IntersectionObserver(entries=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){ en.target.classList.add("in"); revealObs.unobserve(en.target); }
+        });
+      }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
+    }
+    $$(".reveal:not(.in)").forEach(el=> revealObs.observe(el));
+  }
+
+  /* ---------- Counters ---------- */
+  function initCounters(){
+    const nums = $$(".stat-num[data-count]");
+    if(!nums.length) return;
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(!en.isIntersecting) return;
+        const el = en.target;
+        const target = parseInt(el.dataset.count,10);
+        const suffix = el.dataset.suffix || "";
+        if(reducedMotion){ el.textContent = target + suffix; obs.unobserve(el); return; }
+        const dur = 1400, start = performance.now();
+        (function tick(now){
+          const p = Math.min((now-start)/dur, 1);
+          el.textContent = Math.round((1-Math.pow(1-p,3)) * target) + suffix;
+          if(p < 1) requestAnimationFrame(tick);
+        })(start);
+        obs.unobserve(el);
+      });
+    }, {threshold:0.5});
+    nums.forEach(n=> obs.observe(n));
+  }
+
+  /* ---------- Founder image helper ---------- */
+  function founderBlock(){
+    return `<div class="photo-frame" data-img="assets/founder/founder.jpg" data-alt="Dr. M. Govindan, Proprietor" data-label="Dr. M. Govindan">
+      <img src="assets/founder/founder.jpg" alt="Dr. M. Govindan, Proprietor of Madhuraa Tech" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')">
+    </div>`;
+  }
+
+  /* ---------- Static placeholders ---------- */
+  function initStaticPlaceholders(){
+    $$("[data-img]").forEach(el=>{
+      const im = el.querySelector("img");
+      if(!im) return;
+      im.addEventListener("error", ()=>{ im.style.display="none"; el.classList.add("placeholder"); });
+      im.addEventListener("load", ()=>{ if(im.naturalWidth>0){ el.classList.remove("placeholder"); } });
     });
   }
 
-  /* ---------- Render process ---------- */
-  function renderProcess(){
-    const ol = $("#processSteps"); if(!ol) return;
-    ol.innerHTML = "";
-    processSteps.forEach(s=>{
-      const li = document.createElement("li");
-      li.className = "process-step reveal";
-      li.innerHTML = `<span class="step-num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p>`;
-      ol.appendChild(li);
-    });
-  }
+  /* =====================================================
+     PAGE: index.html  (short homepage)
+     ===================================================== */
+  function renderHome(){
+    /* Hero image placeholder handling */
+    initStaticPlaceholders();
 
-  /* ---------- Render manufactures ---------- */
-  function renderManufactures(){
-    const wrap = $("#manufactureCats"); if(!wrap) return;
-    wrap.innerHTML = "";
-    manufactureCats.forEach(c=>{
-      const div = document.createElement("div");
-      div.className = "mcat reveal";
-      const items = c.items.map(i=>`<li>${i}</li>`).join("");
-      div.innerHTML = `<span class="mcat-tag">${c.tag}</span><h3>${c.title}</h3><ul>${items}</ul>`;
-      wrap.appendChild(div);
-    });
-  }
-
-  /* ---------- Render facilities ---------- */
-  function renderFacilities(){
-    const grid = $("#facilitiesGrid"); if(!grid) return;
-    grid.innerHTML = "";
-    facilities.forEach(f=>{
-      const card = document.createElement("article");
-      card.className = "fac-card reveal";
-      const imgWrap = imgCard(f.img, f.t, f.t, "fac-img");
-      const body = document.createElement("div");
-      body.className = "fac-body";
-      body.innerHTML = `<h3>${f.t}</h3><p>${f.d}</p>`;
-      card.appendChild(imgWrap);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
-  }
-
-  /* ---------- Render technology ---------- */
-  function renderTech(){
-    const grid = $("#techGrid"); if(!grid) return;
-    grid.innerHTML = "";
-    techList.forEach(t=>{
-      const div = document.createElement("div");
-      div.className = "tech-card reveal";
-      div.innerHTML = `<div class="tech-ic">${icons.tech}</div><h3>${t}</h3>`;
-      grid.appendChild(div);
-    });
-  }
-
-  /* ---------- Render customers ---------- */
-  function renderCustomers(){
-    const grid = $("#customersGrid"); if(!grid) return;
-    grid.innerHTML = "";
-    customers.forEach(c=>{
-      const initial = c.n.charAt(0);
-      const card = document.createElement("div");
-      card.className = "cust-card reveal";
-      card.innerHTML = `<div class="cust-logo">${initial}</div><h3>${c.n}</h3><p>${c.l}</p>`;
-      grid.appendChild(card);
-    });
-  }
-
-  /* ---------- Render sister concerns ---------- */
-  function renderSisters(){
-    const grid = $("#sisterGrid"); if(!grid) return;
-    grid.innerHTML = "";
-    sisters.forEach(s=>{
-      const div = document.createElement("div");
-      div.className = "sister-card reveal";
-      div.innerHTML = `<h3>${s.t}</h3><p>${s.d}</p>`;
-      grid.appendChild(div);
-    });
-  }
-
-  /* ---------- Projects ---------- */
-  let currentFilter = "all";
-
-  function renderProjects(){
-    const grid = $("#projectsGrid");
-    const featured = $("#featuredGrid");
-    if(!grid) return;
-
-    /* Featured: first 6 */
-    if(featured){
-      featured.innerHTML = "";
-      projects.slice(0,6).forEach((p,i)=> featured.appendChild(makeProjectCard(p,i)));
+    /* Capability preview — 4 selected */
+    const capGrid = $("#homeCapGrid");
+    if(capGrid){
+      capGrid.innerHTML = "";
+      capabilities.slice(0,4).forEach(c=>{
+        const a = document.createElement("article");
+        a.className = "cap-card reveal";
+        a.innerHTML = `<div class="cap-num">${c.n}</div><div class="cap-icon">${icons[c.icon]||icons.tech}</div><h3>${c.t}</h3><p>${c.d}</p>`;
+        capGrid.appendChild(a);
+      });
     }
 
-    /* All projects (respect filter) */
-    grid.innerHTML = "";
-    getFiltered().forEach((p,i)=> grid.appendChild(makeProjectCard(p,i)));
+    /* Featured projects — 6 */
+    const featGrid = $("#homeFeatGrid");
+    if(featGrid){
+      featGrid.innerHTML = "";
+      projects.slice(0,6).forEach(p=> featGrid.appendChild(makeProjectCard(p)));
+    }
+
+    /* Customers preview — 8 */
+    const custGrid = $("#homeCustGrid");
+    if(custGrid){
+      custGrid.innerHTML = "";
+      customers.slice(0,8).forEach(c=>{
+        const card = document.createElement("div");
+        card.className = "cust-card reveal";
+        card.innerHTML = `<div class="cust-logo">${c.n.charAt(0)}</div><h3>${c.n}</h3><p>${c.l}</p>`;
+        custGrid.appendChild(card);
+      });
+    }
+
+    initCounters();
+    initLightbox();
+  }
+
+  /* =====================================================
+     PAGE: about.html
+     ===================================================== */
+  function renderAbout(){
+    initStaticPlaceholders();
+    const fp = $("#founderPhoto");
+    if(fp) fp.innerHTML = founderBlock();
+    initStaticPlaceholders();
+  }
+
+  /* =====================================================
+     PAGE: manufactures.html
+     ===================================================== */
+  function renderManufactures(){
+    /* Capability cards */
+    const capGrid = $("#capGrid");
+    if(capGrid){
+      capGrid.innerHTML = "";
+      capabilities.forEach(c=>{
+        const a = document.createElement("article");
+        a.className = "cap-card reveal";
+        a.innerHTML = `<div class="cap-num">${c.n}</div><div class="cap-icon">${icons[c.icon]||icons.tech}</div><h3>${c.t}</h3><p>${c.d}</p>`;
+        capGrid.appendChild(a);
+      });
+    }
+
+    /* Manufacture categories */
+    const mc = $("#manufactureCats");
+    if(mc){
+      mc.innerHTML = "";
+      manufactureCats.forEach(c=>{
+        const div = document.createElement("div");
+        div.className = "mcat reveal";
+        div.innerHTML = `<span class="mcat-tag">${c.tag}</span><h3>${c.title}</h3><ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+        mc.appendChild(div);
+      });
+    }
+
+    /* Process steps */
+    const ps = $("#processSteps");
+    if(ps){
+      ps.innerHTML = "";
+      processSteps.forEach(s=>{
+        const li = document.createElement("li");
+        li.className = "process-step reveal";
+        li.innerHTML = `<span class="step-num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p>`;
+        ps.appendChild(li);
+      });
+    }
+
+    /* Facilities */
+    const fg = $("#facilitiesGrid");
+    if(fg){
+      fg.innerHTML = "";
+      facilities.forEach(f=>{
+        const card = document.createElement("article");
+        card.className = "fac-card reveal";
+        const imgWrap = imgCard(f.img, f.t, f.t, "fac-img");
+        const body = document.createElement("div");
+        body.className = "fac-body";
+        body.innerHTML = `<h3>${f.t}</h3><p>${f.d}</p>`;
+        card.appendChild(imgWrap); card.appendChild(body);
+        fg.appendChild(card);
+      });
+    }
+
+    /* Technology */
+    const tg = $("#techGrid");
+    if(tg){
+      tg.innerHTML = "";
+      techList.forEach(t=>{
+        const div = document.createElement("div");
+        div.className = "tech-card reveal";
+        div.innerHTML = `<div class="tech-ic">${icons.tech}</div><h3>${t}</h3>`;
+        tg.appendChild(div);
+      });
+    }
+
+    /* Sister concerns */
+    const sg = $("#sisterGrid");
+    if(sg){
+      sg.innerHTML = "";
+      sisters.forEach(s=>{
+        const div = document.createElement("div");
+        div.className = "sister-card reveal";
+        div.innerHTML = `<h3>${s.t}</h3><p>${s.d}</p>`;
+        sg.appendChild(div);
+      });
+    }
+  }
+
+  /* =====================================================
+     PAGE: projects.html
+     ===================================================== */
+  let currentFilter = "all";
+
+  function renderProjectsPage(){
+    renderFilters();
+    renderProjects();
+    initLightbox();
+  }
+
+  function renderFilters(){
+    const wrap = $("#filters");
+    if(!wrap) return;
+    wrap.innerHTML = "";
+    filterCats.forEach(c=>{
+      const b = document.createElement("button");
+      b.className = "filter-btn" + (c.toLowerCase()===currentFilter ? " active" : "");
+      b.textContent = c;
+      b.setAttribute("role","tab");
+      b.addEventListener("click", ()=>{
+        currentFilter = c.toLowerCase();
+        $$("#filters .filter-btn").forEach(x=>x.classList.remove("active"));
+        b.classList.add("active");
+        renderProjects();
+        observeReveal();
+      });
+      wrap.appendChild(b);
+    });
   }
 
   function getFiltered(){
@@ -235,7 +342,19 @@ import { projects, projectTitle } from "./projects.js";
     return projects.filter(p => Array.isArray(p.category) && p.category.includes(currentFilter));
   }
 
-  function makeProjectCard(p, idx){
+  function renderProjects(){
+    const grid = $("#projectsGrid");
+    if(!grid) return;
+    grid.innerHTML = "";
+    const filtered = getFiltered();
+    if(!filtered.length){
+      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">No projects in this category yet.</p>`;
+      return;
+    }
+    filtered.forEach(p=> grid.appendChild(makeProjectCard(p)));
+  }
+
+  function makeProjectCard(p){
     const title = projectTitle(p);
     const card = document.createElement("article");
     card.className = "project-card reveal";
@@ -251,54 +370,42 @@ import { projects, projectTitle } from "./projects.js";
     const body = document.createElement("div");
     body.className = "project-body";
     body.innerHTML = `<h3>${title}</h3>`;
-    card.appendChild(thumb);
-    card.appendChild(body);
-    const openIndex = projects.indexOf(p);
-    card.addEventListener("click", ()=> openLightbox(openIndex));
-    card.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLightbox(openIndex); } });
+    card.appendChild(thumb); card.appendChild(body);
+    const idx = projects.indexOf(p);
+    card.addEventListener("click", ()=> openLightbox(idx));
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLightbox(idx); } });
     return card;
-  }
-
-  function renderFilters(){
-    const wrap = $("#filters"); if(!wrap) return;
-    wrap.innerHTML = "";
-    filterCats.forEach(c=>{
-      const b = document.createElement("button");
-      b.className = "filter-btn" + (c.toLowerCase()===currentFilter ? " active" : "");
-      b.textContent = c;
-      b.setAttribute("role","tab");
-      b.addEventListener("click", ()=>{
-        currentFilter = c.toLowerCase();
-        $$("#filters .filter-btn").forEach(x=>x.classList.remove("active"));
-        b.classList.add("active");
-        const grid = $("#projectsGrid");
-        grid.innerHTML = "";
-        const filtered = getFiltered();
-        if(filtered.length === 0){
-          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">No projects in this category yet.</p>`;
-          return;
-        }
-        filtered.forEach((p,i)=> grid.appendChild(makeProjectCard(p,i)));
-        observeReveal();
-      });
-      wrap.appendChild(b);
-    });
   }
 
   /* ---------- Lightbox ---------- */
   let lbIndex = 0;
-  const lb = ()=> $("#lightbox");
-
+  let lbWired = false;
+  function initLightbox(){
+    if(lbWired) return;
+    const lbEl = $("#lightbox");
+    if(!lbEl) return;
+    lbWired = true;
+    $("#lbClose")?.addEventListener("click", closeLightbox);
+    $("#lbPrev")?.addEventListener("click", ()=> navLightbox(-1));
+    $("#lbNext")?.addEventListener("click", ()=> navLightbox(1));
+    lbEl.addEventListener("click", e=>{ if(e.target === lbEl) closeLightbox(); });
+    document.addEventListener("keydown", e=>{
+      if(lbEl.hidden) return;
+      if(e.key === "Escape") closeLightbox();
+      else if(e.key === "ArrowLeft") navLightbox(-1);
+      else if(e.key === "ArrowRight") navLightbox(1);
+    });
+  }
   function openLightbox(idx){
     lbIndex = idx;
-    const box = lb();
-    box.hidden = false;
+    const lbEl = $("#lightbox");
+    lbEl.hidden = false;
     document.body.style.overflow = "hidden";
     renderLightbox();
   }
   function closeLightbox(){
-    const box = lb();
-    box.hidden = true;
+    const lbEl = $("#lightbox");
+    lbEl.hidden = true;
     document.body.style.overflow = "";
   }
   function navLightbox(dir){
@@ -314,135 +421,45 @@ import { projects, projectTitle } from "./projects.js";
     wrap.className = "lb-image-wrap";
     const im = document.createElement("img");
     im.src = p.image; im.alt = title;
-    im.onerror = ()=>{
-      im.style.display="none";
-      wrap.classList.add("placeholder");
-      wrap.setAttribute("data-label", title);
-    };
-    im.onload = ()=>{ if(im.naturalWidth>0){ wrap.classList.remove("placeholder"); } };
+    im.onerror = ()=>{ im.style.display="none"; wrap.classList.add("placeholder"); wrap.setAttribute("data-label", title); };
+    im.onload = ()=>{ if(im.naturalWidth>0) wrap.classList.remove("placeholder"); };
     wrap.appendChild(im);
-    if(!p.image){ wrap.classList.add("placeholder"); wrap.setAttribute("data-label", title); }
     $("#lbCat").textContent = cat;
     $("#lbTitle").textContent = title;
     $("#lbDesc").textContent = p.desc || "Automation solution engineered for industrial application.";
   }
 
-  function initLightbox(){
-    $("#lbClose").addEventListener("click", closeLightbox);
-    $("#lbPrev").addEventListener("click", ()=> navLightbox(-1));
-    $("#lbNext").addEventListener("click", ()=> navLightbox(1));
-    lb().addEventListener("click", e=>{ if(e.target === lb()) closeLightbox(); });
-    document.addEventListener("keydown", e=>{
-      if(lb().hidden) return;
-      if(e.key === "Escape") closeLightbox();
-      else if(e.key === "ArrowLeft") navLightbox(-1);
-      else if(e.key === "ArrowRight") navLightbox(1);
+  /* =====================================================
+     PAGE: beneficiaries.html
+     ===================================================== */
+  function renderBeneficiaries(){
+    const grid = $("#customersGrid");
+    if(!grid) return;
+    grid.innerHTML = "";
+    customers.forEach(c=>{
+      const card = document.createElement("div");
+      card.className = "cust-card reveal";
+      card.innerHTML = `<div class="cust-logo">${c.n.charAt(0)}</div><h3>${c.n}</h3><p>${c.l}</p>`;
+      grid.appendChild(card);
     });
   }
 
-  /* ---------- Header / nav ---------- */
-  function initHeader(){
-    const header = $("#siteHeader");
-    const ham = $("#hamburger");
-    const nav = $("#mainNav");
-
-    window.addEventListener("scroll", ()=>{
-      if(window.scrollY > 30) header.classList.add("scrolled");
-      else header.classList.remove("scrolled");
-      const top = $("#toTop");
-      if(window.scrollY > 600) top.classList.add("show");
-      else top.classList.remove("show");
-    }, {passive:true});
-
-    ham.addEventListener("click", ()=>{
-      const open = nav.classList.toggle("open");
-      ham.classList.toggle("open", open);
-      ham.setAttribute("aria-expanded", String(open));
-      document.body.style.overflow = open ? "hidden" : "";
-    });
-
-    $$(".nav-link", nav).forEach(a=>{
-      a.addEventListener("click", ()=>{
-        nav.classList.remove("open");
-        ham.classList.remove("open");
-        ham.setAttribute("aria-expanded","false");
-        document.body.style.overflow = "";
-      });
-    });
-
-    /* Active link tracking via IntersectionObserver */
-    const sections = $$("main section[id]");
-    const navLinks = $$(".nav-link");
-    const spy = new IntersectionObserver(entries=>{
-      entries.forEach(en=>{
-        if(en.isIntersecting){
-          const id = en.target.id;
-          navLinks.forEach(l=> l.classList.toggle("active", l.getAttribute("href") === "#"+id));
-        }
-      });
-    }, {rootMargin:"-45% 0px -50% 0px"});
-    sections.forEach(s=> spy.observe(s));
-
-    $("#toTop").addEventListener("click", ()=> window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"}));
+  /* =====================================================
+     PAGE: contact.html
+     ===================================================== */
+  function renderContact(){
+    initForm();
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  let revealObs;
-  function observeReveal(){
-    if(!revealObs){
-      revealObs = new IntersectionObserver(entries=>{
-        entries.forEach(en=>{
-          if(en.isIntersecting){
-            en.target.classList.add("in");
-            revealObs.unobserve(en.target);
-          }
-        });
-      }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
-    }
-    $$(".reveal:not(.in)").forEach(el=> revealObs.observe(el));
-  }
-
-  /* ---------- Counter animation ---------- */
-  function initCounters(){
-    const nums = $$(".stat-num[data-count]");
-    const obs = new IntersectionObserver(entries=>{
-      entries.forEach(en=>{
-        if(en.isIntersecting){
-          const el = en.target;
-          const target = parseInt(el.dataset.count,10);
-          const suffix = el.dataset.suffix || "";
-          if(reducedMotion){ el.textContent = target + suffix; obs.unobserve(el); return; }
-          let cur = 0;
-          const dur = 1400;
-          const start = performance.now();
-          function tick(now){
-            const p = Math.min((now-start)/dur, 1);
-            const eased = 1 - Math.pow(1-p, 3);
-            cur = Math.round(eased * target);
-            el.textContent = cur + suffix;
-            if(p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-          obs.unobserve(el);
-        }
-      });
-    }, {threshold:0.5});
-    nums.forEach(n=> obs.observe(n));
-  }
-
-  /* ---------- Contact form ---------- */
   function initForm(){
     const form = $("#contactForm");
     if(!form) return;
-    const note = $("#formNote");
-
     function setErr(id, msg){
       const span = form.querySelector(`.err[data-for="${id}"]`);
       const field = form.querySelector(`#${id}`).closest(".field");
       if(span) span.textContent = msg || "";
       if(field) field.classList.toggle("invalid", !!msg);
     }
-
     form.addEventListener("submit", e=>{
       e.preventDefault();
       let ok = true;
@@ -450,7 +467,6 @@ import { projects, projectTitle } from "./projects.js";
       const email = $("#cf-email").value.trim();
       const phone = $("#cf-phone").value.trim();
       const msgVal = $("#cf-msg").value.trim();
-
       if(!name){ setErr("cf-name","Please enter your name."); ok=false; } else setErr("cf-name","");
       const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
       if(!email){ setErr("cf-email","Please enter your email."); ok=false; }
@@ -460,58 +476,35 @@ import { projects, projectTitle } from "./projects.js";
       if(!phone){ setErr("cf-phone","Please enter your phone number."); ok=false; }
       else if(!phoneOk){ setErr("cf-phone","Please enter a valid phone number."); ok=false; }
       else setErr("cf-phone","");
-
-      if(!ok){ return; }
-
+      if(!ok) return;
       const company = $("#cf-company").value.trim();
       const req = $("#cf-req").value.trim();
       const subject = encodeURIComponent("Enquiry from " + name + (company ? " ("+company+")" : ""));
       const body = encodeURIComponent(
-        "Name: "+name+"\n"+
-        "Company: "+company+"\n"+
-        "Email: "+email+"\n"+
-        "Phone: "+phone+"\n"+
-        "Requirement: "+req+"\n"+
-        "Message: "+msgVal
+        "Name: "+name+"\nCompany: "+company+"\nEmail: "+email+"\nPhone: "+phone+
+        "\nRequirement: "+req+"\nMessage: "+msgVal
       );
-      note.textContent = "Opening your email client to send the enquiry to madhuraatech@gmail.com…";
-      note.style.color = "var(--primary)";
+      const note = $("#formNote");
+      if(note){ note.textContent = "Opening your email client to send the enquiry to madhuraatech@gmail.com…"; note.style.color = "var(--primary)"; }
       window.location.href = "mailto:madhuraatech@gmail.com?subject=" + subject + "&body=" + body;
     });
-
-    /* live clear errors */
     form.querySelectorAll("input,textarea").forEach(el=>{
       el.addEventListener("input", ()=> setErr(el.id, ""));
     });
   }
 
-  /* ---------- Image placeholders for static img tags ---------- */
-  function initStaticPlaceholders(){
-    $$("[data-img]").forEach(el=>{
-      const im = el.querySelector("img");
-      if(!im) return;
-      im.addEventListener("error", ()=>{ im.style.display="none"; el.classList.add("placeholder"); el.setAttribute("data-label", el.getAttribute("data-label")||"Image"); });
-      im.addEventListener("load", ()=>{ if(im.naturalWidth>0){ el.classList.remove("placeholder"); } });
-      if(!im.complete && im.naturalWidth === 0){ el.classList.add("placeholder"); }
-    });
-  }
-
-  /* ---------- Init ---------- */
+  /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", ()=>{
-    renderCapabilities();
-    renderProcess();
-    renderManufactures();
-    renderFacilities();
-    renderTech();
-    renderCustomers();
-    renderSisters();
-    renderFilters();
-    renderProjects();
-    initLightbox();
-    initHeader();
-    initCounters();
-    initForm();
-    initStaticPlaceholders();
+    mountLayout();
+    const routers = {
+      "index.html": renderHome,
+      "about.html": renderAbout,
+      "manufactures.html": renderManufactures,
+      "projects.html": renderProjectsPage,
+      "beneficiaries.html": renderBeneficiaries,
+      "contact.html": renderContact
+    };
+    (routers[page] || function(){})();
     observeReveal();
   });
 
