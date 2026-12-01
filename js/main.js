@@ -483,7 +483,7 @@ import { mountLayout } from "./layout.js";
         "\nRequirement: "+req+"\nMessage: "+msgVal
       );
       const note = $("#formNote");
-      if(note){ note.textContent = "Opening your email client to send the enquiry to madhuraatech@gmail.com…"; note.style.color = "var(--primary)"; }
+      if(note){ note.textContent = "We got your Message"; note.style.color = "var(--primary)"; }
       window.location.href = "mailto:madhuraatech@gmail.com?subject=" + subject + "&body=" + body;
     });
     form.querySelectorAll("input,textarea").forEach(el=>{
