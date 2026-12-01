@@ -501,7 +501,7 @@ import { mountLayout } from "./layout.js";
       "about.html": renderAbout,
       "manufactures.html": renderManufactures,
       "projects.html": renderProjectsPage,
-      "beneficiaries.html": renderBeneficiaries,
+      "customers.html": renderBeneficiaries,
       "contact.html": renderContact
     };
     (routers[page] || function(){})();
