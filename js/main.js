@@ -77,22 +77,22 @@ import { mountLayout } from "./layout.js";
   const techList = ["AutoCAD","3D Modelling","3D Printing","PLC","SCADA","Hydraulic Systems","Pneumatic Systems","Data Logging","Barcode Systems","Automation","Inspection & Measurement","Reverse Engineering"];
 
   const customers = [
-    {n:"UNO MINDA", l:"Seating Division — All Over India"},
-    {n:"Tsugami", l:"Precision Engineering India Pvt Ltd"},
-    {n:"Caparo Engineering", l:"Metal Division, Chennai"},
-    {n:"Neel Auto / JBM Group", l:"Hosur, Bangalore, Manesar"},
-    {n:"Ultraviolette", l:"Automotive Private Limited"},
-    {n:"India Nippon", l:"Electricals Ltd. — Hosur"},
-    {n:"Royal Enfield", l:"Chennai"},
-    {n:"Nash Industries", l:"Chennai"},
-    {n:"Crafts Automation", l:"Hosur & Coimbatore"},
-    {n:"Prakash Techno Plastic", l:"Hosur"},
-    {n:"CRI Pumps", l:"Coimbatore and Perundurai SEZ"},
-    {n:"Metalman Auto", l:"Pvt Ltd — Hosur"},
-    {n:"Surin Automotive", l:"Ltd. — Bangalore"},
-    {n:"Marathwada Auto", l:"Component — Hosur"},
-    {n:"Tonglit Autogistic", l:"Pvt Ltd — Chennai"},
-    {n:"Suprajit Engineering", l:"Ltd — Bangalore"}
+    {n:"UNO MINDA", l:"Seating Division — All Over India", logo:"assets/customerlogo/Minda.jpg"},
+    {n:"Tsugami", l:"Precision Engineering India Pvt Ltd", logo:"assets/customerlogo/tsugami.jpg"},
+    {n:"Caparo Engineering", l:"Metal Division, Chennai", logo:"assets/customerlogo/capparo_engg.jpg"},
+    {n:"Neel Auto / JBM Group", l:"Hosur, Bangalore, Manesar", logo:"assets/customerlogo/jbm.webp"},
+    {n:"Ultraviolette", l:"Automotive Private Limited", logo:"assets/customerlogo/ultra_violette.jpg"},
+    {n:"India Nippon", l:"Electricals Ltd. — Hosur", logo:"assets/customerlogo/indian_nippon.jpg"},
+    {n:"Royal Enfield", l:"Chennai", logo:"assets/customerlogo/royal_enfield.png"},
+    {n:"Nash Industries", l:"Chennai", logo:"assets/customerlogo/nash.png"},
+    {n:"Crafts Automation", l:"Hosur & Coimbatore", logo:"assets/customerlogo/craftsmann.jpg"},
+    {n:"Prakash Techno Plastic", l:"Hosur", logo:"assets/customerlogo/prakash_plastic.jpg"},
+    {n:"CRI Pumps", l:"Coimbatore and Perundurai SEZ", logo:"assets/customerlogo/cri_pump.png"},
+    {n:"Metalman Auto", l:"Pvt Ltd — Hosur", logo:"assets/customerlogo/metal_man.jpg"},
+    {n:"Surin Automotive", l:"Ltd. — Bangalore", logo:"assets/customerlogo/surin_automotive_private_limited_logo.jpg"},
+    {n:"Marathwada Auto", l:"Component — Hosur", logo:"assets/customerlogo/marathwda_logo.jpg"},
+    {n:"Tonglit Autogistic", l:"Pvt Ltd — Chennai", logo:"assets/customerlogo/tonglit_autogistic_logo.jpg"},
+    {n:"Suprajit Engineering", l:"Ltd — Bangalore", logo:"assets/customerlogo/suprajith.jpg"}
   ];
 
   const sisters = [
@@ -206,7 +206,7 @@ import { mountLayout } from "./layout.js";
       customers.slice(0,8).forEach(c=>{
         const card = document.createElement("div");
         card.className = "cust-card reveal";
-        card.innerHTML = `<div class="cust-logo">${c.n.charAt(0)}</div><h3>${c.n}</h3><p>${c.l}</p>`;
+        card.innerHTML = `<div class="cust-logo"><img src="${c.logo}" alt="${c.n} logo" loading="lazy" onerror="this.closest('.cust-card').remove()"></div><h3>${c.n}</h3><p>${c.l}</p>`;
         custGrid.appendChild(card);
       });
     }
@@ -430,7 +430,7 @@ import { mountLayout } from "./layout.js";
   }
 
   /* =====================================================
-     PAGE: beneficiaries.html
+     PAGE: customers.html
      ===================================================== */
   function renderBeneficiaries(){
     const grid = $("#customersGrid");
@@ -439,7 +439,7 @@ import { mountLayout } from "./layout.js";
     customers.forEach(c=>{
       const card = document.createElement("div");
       card.className = "cust-card reveal";
-      card.innerHTML = `<div class="cust-logo">${c.n.charAt(0)}</div><h3>${c.n}</h3><p>${c.l}</p>`;
+      card.innerHTML = `<div class="cust-logo"><img src="${c.logo}" alt="${c.n} logo" loading="lazy" onerror="this.closest('.cust-card').remove()"></div><h3>${c.n}</h3><p>${c.l}</p>`;
       grid.appendChild(card);
     });
   }

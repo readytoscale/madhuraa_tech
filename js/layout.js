@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { href: "about.html",       label: "About" },
   { href: "manufactures.html",label: "Manufactures" },
   { href: "projects.html",    label: "Projects" },
-  { href: "customers.html",label: "Beneficiaries" },
+  { href: "customers.html", label: "Customers" },
   { href: "contact.html",     label: "Contact Us" }
 ];
 
@@ -60,7 +60,7 @@ export function buildFooter(){
           <li><a href="about.html">About</a></li>
           <li><a href="manufactures.html">Manufactures</a></li>
           <li><a href="projects.html">Projects</a></li>
-          <li><a href="beneficiaries.html">Beneficiaries</a></li>
+          <li><a href="customers.html">Customers</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </nav>
