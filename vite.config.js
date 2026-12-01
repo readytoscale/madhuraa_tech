@@ -13,7 +13,7 @@ export default defineConfig({
         about: resolve(root, "about.html"),
         manufactures: resolve(root, "manufactures.html"),
         projects: resolve(root, "projects.html"),
-        beneficiaries: resolve(root, "beneficiaries.html"),
+        customers: resolve(root, "beneficiaries.html"),
         contact: resolve(root, "contact.html")
       }
     }
