@@ -57,21 +57,23 @@ import { mountLayout } from "./layout.js";
   ];
 
   const facilities = [
-    {img:"assets/facilities/milling.jpg", t:"Bridgeport Milling Machine", d:"M1TR with 0.005 micron DRO"},
-    {img:"assets/facilities/milling.jpg", t:"Union Universal Milling Machine", d:"Versatile milling capability"},
-    {img:"assets/facilities/drilling.jpg", t:"Radial Drilling Machine", d:"Up to Ø50"},
-    {img:"assets/facilities/lathe.jpg", t:"Kirlosker Lathe", d:"Precision turning"},
-    {img:"assets/facilities/milling.jpg", t:"HMT Vertical Milling Machine", d:"Vertical milling operations"},
-    {img:"assets/facilities/grinding.jpg", t:"Hydraulic Surface Grinding Machine", d:"Fine surface finishing"},
-    {img:"assets/facilities/cutting-machine.jpg", t:"Cutting Machine", d:"Material preparation"},
-    {img:"assets/facilities/welding.jpg", t:"Welding & Spray Painting", d:"Fabrication and finishing"},
-    {img:"assets/facilities/inspection.jpg", t:"Inspection Facilities", d:"Vernier, micrometer and bore gauge"},
-    {img:"assets/facilities/inspection.jpg", t:"Digital Height Gauges", d:"0–300 & 0–600 Mitutoyo"},
-    {img:"assets/facilities/inspection.jpg", t:"Digital Vernier Caliper", d:"0–1000 range"},
-    {img:"assets/facilities/milling.jpg", t:"Cast Iron Surface Table", d:"900 × 1200"},
-    {img:"assets/facilities/milling.jpg", t:"DG Set 12.5 KVA", d:"Backup power"},
-    {img:"assets/facilities/milling.jpg", t:"Air Compressor", d:"Pneumatic supply"},
-    {img:"assets/facilities/grinding.jpg", t:"Cylindrical Grinding", d:"Via sister concern at Hosur"}
+    "VMC",
+    "CNC Turning Machine",
+    "Bridgeport Milling Machine (M1TR with DRO)",
+    "Union Universal Milling Machine",
+    "Radial Drilling Machine (Up to Ø50)",
+    "Kirlosker Lathe",
+    "HMT Vertical Milling Machine",
+    "Hydraulic Surface Grinding Machine",
+    "Cutting Machine",
+    "Welding & Spray Painting",
+    "Inspection Facilities (Vernier, Micrometer, Bore Gauge)",
+    "Digital Height Gauges (0–300 & 0–600 Mitutoyo)",
+    "Digital Vernier Caliper (0–1000)",
+    "Cast Iron Surface Table (900 × 1200)",
+    "DG Set 12.5 KVA",
+    "Air Compressor",
+    "Cylindrical Grinding (Sister Concern, Hosur)"
   ];
 
   const techList = ["AutoCAD","3D Modelling","3D Printing","PLC","SCADA","Hydraulic Systems","Pneumatic Systems","Data Logging","Barcode Systems","Automation","Inspection & Measurement","Reverse Engineering"];
@@ -270,14 +272,10 @@ import { mountLayout } from "./layout.js";
     if(fg){
       fg.innerHTML = "";
       facilities.forEach(f=>{
-        const card = document.createElement("article");
-        card.className = "fac-card reveal";
-        const imgWrap = imgCard(f.img, f.t, f.t, "fac-img");
-        const body = document.createElement("div");
-        body.className = "fac-body";
-        body.innerHTML = `<h3>${f.t}</h3><p>${f.d}</p>`;
-        card.appendChild(imgWrap); card.appendChild(body);
-        fg.appendChild(card);
+        const li = document.createElement("li");
+        li.className = "fac-item reveal";
+        li.textContent = f;
+        fg.appendChild(li);
       });
     }
 
