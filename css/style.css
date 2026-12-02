@@ -464,7 +464,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .site-footer{background:var(--navy);color:rgba(255,255,255,.75);padding:64px 0 0}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px}
 .footer-brand .logo-img,.footer-brand .logo-fallback{margin-bottom:14px}
-.footer-logo-img{height:48px;filter:brightness(0) invert(1)}
+.footer-logo-img{height:64px;width:auto;object-fit:contain;border-radius:8px;background:#fff;padding:6px;filter:none}
 .footer-name{font-weight:800;color:#fff;font-size:1.1rem;letter-spacing:.02em}
 .footer-tag{color:#7EDCC6;font-weight:600;margin:4px 0 10px}
 .footer-loc{font-size:.88rem}
