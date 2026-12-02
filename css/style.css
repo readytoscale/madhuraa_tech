@@ -52,7 +52,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 }
 .logo-watermark img{
   width:min(46vmin,460px);height:auto;object-fit:contain;border-radius:14px;
-  opacity:.2;
+  opacity:.1;
 }
 
 .container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
