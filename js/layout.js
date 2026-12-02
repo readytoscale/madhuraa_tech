@@ -109,6 +109,11 @@ export function mountLayout(){
   const hMount = document.getElementById("headerMount");
   const fMount = document.getElementById("footerMount");
   const mMount = document.getElementById("modalMount");
+  const wm = document.createElement("div");
+  wm.className = "logo-watermark";
+  wm.setAttribute("aria-hidden", "true");
+  wm.innerHTML = `<img src="assets/logo/logo.jpg" alt="">`;
+  document.body.prepend(wm);
   if(hMount) hMount.innerHTML = buildHeader();
   if(fMount) fMount.innerHTML = buildFooter();
   if(mMount) mMount.innerHTML = buildWelcomeModal();
