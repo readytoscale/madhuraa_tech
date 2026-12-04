@@ -84,7 +84,22 @@ export function buildFooter(){
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="container">© 2026 MADHURAA TECH. All Rights Reserved.</div>
+     <div class="container">
+  © 2026 MADHURAA TECH. All Rights Reserved.
+  <span style="opacity:0.5; margin:0 4px;">|</span>
+  <span style="font-size:inherit; color:inherit;">
+    Crafted with precision by
+    <a href="https://gentrobyte.com/"
+       target="_blank"
+       rel="noopener"
+       title="Website developed by Gentrobyte AI Labs"
+       style="position:relative; display:inline-block; color:inherit; font-weight:600; text-decoration:none; transition:color 0.3s ease;"
+       onmouseover="this.style.color='#149DC2'; this.style.textDecoration='underline'; this.style.textDecorationColor='#149DC2'; this.style.textUnderlineOffset='4px';"
+       onmouseout="this.style.color='inherit'; this.style.textDecoration='none';">
+      Gentrobyte AI Labs
+    </a>
+  </span>
+</div>
     </div>
   </footer>`;
 }
