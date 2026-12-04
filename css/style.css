@@ -58,9 +58,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
   opacity:.1;
 }
 
-.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
-.section{padding:96px 0}
-.section-head{max-width:680px;margin:0 auto 56px;text-align:center}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.section{padding:96px 0;position:relative}
+.section-head{max-width:680px;margin:0 auto 56px;text-align:center;position:relative;z-index:1}
 .section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;color:var(--heading);letter-spacing:-.02em;margin:10px 0 14px}
 .section-head p{color:var(--muted);font-size:1.05rem}
 .eyebrow{
@@ -139,7 +139,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .view-more .arr{font-size:1.1rem}
 .section-foot{margin-top:36px;text-align:center}
 
-/* ---------- Hero ---------- */
+/* ---------- Hero — layered atmospheric glow ---------- */
 .hero{position:relative;background:linear-gradient(135deg,#07161C 55%,#0B3140);color:#fff;overflow:hidden;padding:140px 0 90px;margin-top:0}
 .hero-grid-overlay{
   position:absolute;inset:0;pointer-events:none;
@@ -150,9 +150,16 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 }
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(900px 500px at 80% 10%,rgba(16,179,145,.42),transparent 60%),radial-gradient(600px 400px at 10% 95%,rgba(232,93,160,.18),transparent 60%);
+  background:radial-gradient(900px 500px at 80% 10%,rgba(16,179,145,.42),transparent 60%),
+             radial-gradient(620px 420px at 75% 80%,rgba(43,184,239,.20),transparent 62%),
+             radial-gradient(540px 380px at 8% 90%,rgba(232,93,160,.16),transparent 62%);
 }
-.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero::after{
+  content:"";position:absolute;top:12%;right:4%;width:560px;height:560px;pointer-events:none;
+  background:radial-gradient(circle,rgba(43,212,174,.20) 0%,rgba(43,212,174,.08) 40%,transparent 70%);
+  filter:blur(10px);
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero-copy{max-width:560px}
 .hero-title{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin:18px 0 22px}
 .hero-desc{font-size:1.1rem;color:rgba(255,255,255,.78);max-width:520px;margin-bottom:30px}
@@ -187,7 +194,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .stat-label{margin-top:8px;font-size:.92rem;color:rgba(255,255,255,.85);letter-spacing:.02em}
 
 /* ---------- Intro ---------- */
-.intro{background:var(--bg-soft)}
+/* ---------- Intro — deep green wash ---------- */
+.intro{background:
+  radial-gradient(900px 520px at 88% -5%,rgba(16,179,145,.18),transparent 62%),
+  radial-gradient(700px 460px at -5% 105%,rgba(43,184,239,.12),transparent 60%),
+  #0A201E}
 .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .intro-copy h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--heading);letter-spacing:-.02em;margin:10px 0 18px}
 .intro-copy p{color:var(--muted);margin-bottom:14px}
@@ -211,7 +222,14 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .cap-card p{font-size:.92rem;color:var(--muted)}
 
 /* ---------- Process ---------- */
-.process{background:var(--bg-soft)}
+/* ---------- Process — deep ocean blue with atmospheric glow ---------- */
+.process{background:
+  radial-gradient(820px 500px at 12% 8%,rgba(43,184,239,.20),transparent 62%),
+  radial-gradient(940px 560px at 92% 92%,rgba(43,212,174,.16),transparent 62%),
+  radial-gradient(560px 360px at 55% 55%,rgba(232,93,160,.08),transparent 65%),
+  #081A2A}
+.process-step{box-shadow:0 0 0 rgba(0,0,0,0)}
+.process-step:hover{box-shadow:0 8px 30px rgba(34,180,224,.18)}
 .process-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;counter-reset:step;list-style:none}
 .process-step{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 18px;position:relative;
@@ -313,7 +331,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .project-body h3{font-size:1.05rem;font-weight:700;color:var(--heading);line-height:1.3}
 
 /* ---------- Manufactures ---------- */
-.manufactures{background:var(--bg-soft)}
+/* ---------- Manufactures — warm bronze wash ---------- */
+.manufactures{background:
+  radial-gradient(860px 520px at 90% 5%,rgba(240,179,62,.14),transparent 62%),
+  radial-gradient(720px 440px at 5% 95%,rgba(16,179,145,.10),transparent 60%),
+  #1D160B}
 .manufacture-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .mcat{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;
@@ -361,7 +383,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .value-chain .arrow{background:none;border:none;color:var(--teal-light);padding:0}
 
 /* ---------- Technology ---------- */
-.technology{background:var(--bg-soft)}
+/* ---------- Technology — teal-to-amber dusk ---------- */
+.technology{background:
+  radial-gradient(820px 500px at 50% -10%,rgba(240,179,62,.14),transparent 62%),
+  radial-gradient(760px 460px at 8% 100%,rgba(43,212,174,.13),transparent 60%),
+  #10201D}
 .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .tech-card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;text-align:center;
@@ -393,12 +419,22 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 }
 
 /* ---------- Trust CTA ---------- */
+
+/* ---------- Leadership — deep pine glow ---------- */
+.leadership{background:
+  radial-gradient(860px 520px at 8% 10%,rgba(43,212,174,.15),transparent 62%),
+  radial-gradient(720px 460px at 95% 95%,rgba(43,184,239,.11),transparent 60%),
+  #0A2226}
+.leadership-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .trust-cta{background:linear-gradient(120deg,#0A8F72 0%,#0F7FA8 100%);text-align:center;padding:80px 0;color:#fff}
 .trust-quote{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.2}
 .trust-sub{max-width:620px;margin:16px auto 26px;color:rgba(255,255,255,.88);font-size:1.05rem}
 
-/* ---------- Leadership ---------- */
-.leadership{background:var(--bg-soft)}
+/* ---------- Leadership — deep pine glow ---------- */
+.leadership{background:
+  radial-gradient(860px 520px at 8% 10%,rgba(43,212,174,.15),transparent 62%),
+  radial-gradient(720px 460px at 95% 95%,rgba(43,184,239,.11),transparent 60%),
+  #0A2226}
 .leadership-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .photo-frame {
   width: 100%;
@@ -447,7 +483,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .cta-band h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:24px;letter-spacing:-.02em}
 
 /* ---------- Contact ---------- */
-.contact{background:var(--bg-soft)}
+/* ---------- Contact — deep lagoon ---------- */
+.contact{background:
+  radial-gradient(880px 540px at 92% 8%,rgba(43,184,239,.17),transparent 62%),
+  radial-gradient(700px 460px at 3% 95%,rgba(16,179,145,.12),transparent 60%),
+  #081D2B}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .contact-info h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--heading);margin:10px 0 22px;letter-spacing:-.02em}
 .company-block{background:var(--tone1-bg);border:1px solid rgba(43,212,174,.3);border-radius:var(--radius);padding:24px;margin-bottom:22px;border-left:4px solid var(--tone1)}
