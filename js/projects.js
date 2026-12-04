@@ -11,6 +11,7 @@ export const projects = [
   { image: "assets/projects/DRY_LEAK_TESTING_SPM.jpg", title: "Dry Leak Testing SPM", category: ["testing"] },
   { image: "assets/projects/FUEL_GAUGE_TESTING_SPM.jpg", title: "Fuel Gauge Testing SPM", category: ["testing"] },
   { image: "assets/projects/HIGH_SPEED_MAGNETO_TESTING_MACHINE_UP_TO_17500_RPM.jpg", title: "High Speed Magneto Testing Machine", desc: "Up to 17,500 RPM.", category: ["testing"] },
+  { image: "assets/projects/Testing Machine.jpeg", title: "Testing Machine", category: ["testing"] },
   { image: "assets/projects/SEAT_TESTING_SPM.jpg", title: "Seat Testing SPM", category: ["testing"] },
   { image: "assets/projects/TRACTOR_SEAT_TESTING_SPM_MACHINE.jpg", title: "Tractor Seat Testing SPM Machine", category: ["testing"] },
   { image: "assets/projects/WELDING_FIXTURE.jpg", title: "Welding Fixture", category: ["welding"] },
