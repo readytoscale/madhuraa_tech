@@ -84,7 +84,19 @@ export function buildFooter(){
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="container">© 2026 MADHURAA TECH. All Rights Reserved.</div>
+      <div class="container">
+  © 2026 MADHURAA TECH. All Rights Reserved.
+  <span class="footer-divider"> | </span>
+  <span class="developer-credit">
+    Crafted with precision by
+    <a href="https://gentrobyte.com/"
+       target="_blank"
+       rel="noopener"
+       title="Website developed by Gentrobyte AI Labs">
+      Gentrobyte AI Labs
+    </a>
+  </span>
+</div>
     </div>
   </footer>`;
 }
