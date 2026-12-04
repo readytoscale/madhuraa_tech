@@ -84,7 +84,7 @@ export function buildFooter(){
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="container">
+     <div class="container">
   © 2026 MADHURAA TECH. All Rights Reserved.
   <span class="footer-divider"> | </span>
   <span class="developer-credit">
