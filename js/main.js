@@ -217,6 +217,18 @@ import { mountLayout } from "./layout.js";
     initLightbox();
   }
 
+  function renderProcessSteps(){
+    const ps = $("#processSteps");
+    if(!ps) return;
+    ps.innerHTML = "";
+    processSteps.forEach(s=>{
+      const li = document.createElement("li");
+      li.className = "process-step reveal";
+      li.innerHTML = `<span class="step-num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p>`;
+      ps.appendChild(li);
+    });
+  }
+
   /* =====================================================
      PAGE: about.html
      ===================================================== */
@@ -225,6 +237,7 @@ import { mountLayout } from "./layout.js";
     const fp = $("#founderPhoto");
     if(fp) fp.innerHTML = founderBlock();
     initStaticPlaceholders();
+    renderProcessSteps();
   }
 
   /* =====================================================
@@ -256,16 +269,7 @@ import { mountLayout } from "./layout.js";
     }
 
     /* Process steps */
-    const ps = $("#processSteps");
-    if(ps){
-      ps.innerHTML = "";
-      processSteps.forEach(s=>{
-        const li = document.createElement("li");
-        li.className = "process-step reveal";
-        li.innerHTML = `<span class="step-num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p>`;
-        ps.appendChild(li);
-      });
-    }
+    renderProcessSteps();
 
     /* Facilities */
     const fg = $("#facilitiesGrid");
@@ -452,40 +456,123 @@ import { mountLayout } from "./layout.js";
   function initForm(){
     const form = $("#contactForm");
     if(!form) return;
+    const submitBtn = $("#cf-submit");
+    const whatsappBtn = $("#cf-whatsapp");
+    const note = $("#formNote");
+    const web3FormsKey = (import.meta.env && import.meta.env.VITE_WEB3FORMS_KEY) || "";
+    let isSubmitting = false;
+
     function setErr(id, msg){
       const span = form.querySelector(`.err[data-for="${id}"]`);
-      const field = form.querySelector(`#${id}`).closest(".field");
+      const input = form.querySelector(`#${id}`);
+      const field = input ? input.closest(".field") : null;
       if(span) span.textContent = msg || "";
       if(field) field.classList.toggle("invalid", !!msg);
     }
-    form.addEventListener("submit", e=>{
-      e.preventDefault();
+
+    function setNote(msg, state){
+      if(!note) return;
+      note.textContent = msg;
+      note.classList.remove("is-success", "is-error");
+      if(state === "success") note.classList.add("is-success");
+      else if(state === "error") note.classList.add("is-error");
+    }
+
+    function getFormData(){
+      return {
+        name: $("#cf-name").value.trim(),
+        company: $("#cf-company").value.trim(),
+        email: $("#cf-email").value.trim(),
+        phone: $("#cf-phone").value.trim(),
+        requirement: $("#cf-req").value.trim(),
+        message: $("#cf-msg").value.trim(),
+        honeypot: ($("#cf-hp") && $("#cf-hp").value.trim()) || ""
+      };
+    }
+
+    function validateForm(data){
       let ok = true;
-      const name = $("#cf-name").value.trim();
-      const email = $("#cf-email").value.trim();
-      const phone = $("#cf-phone").value.trim();
-      const msgVal = $("#cf-msg").value.trim();
-      if(!name){ setErr("cf-name","Please enter your name."); ok=false; } else setErr("cf-name","");
-      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-      if(!email){ setErr("cf-email","Please enter your email."); ok=false; }
+      if(!data.name){ setErr("cf-name","Please enter your name."); ok=false; } else setErr("cf-name","");
+      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email);
+      if(!data.email){ setErr("cf-email","Please enter your email."); ok=false; }
       else if(!emailOk){ setErr("cf-email","Please enter a valid email."); ok=false; }
       else setErr("cf-email","");
-      const phoneOk = /^[0-9 +()\-\s]{7,}$/.test(phone);
-      if(!phone){ setErr("cf-phone","Please enter your phone number."); ok=false; }
+      const phoneOk = /^[0-9 +()\-\s]{7,}$/.test(data.phone);
+      if(!data.phone){ setErr("cf-phone","Please enter your phone number."); ok=false; }
       else if(!phoneOk){ setErr("cf-phone","Please enter a valid phone number."); ok=false; }
       else setErr("cf-phone","");
-      if(!ok) return;
-      const company = $("#cf-company").value.trim();
-      const req = $("#cf-req").value.trim();
-      const subject = encodeURIComponent("Enquiry from " + name + (company ? " ("+company+")" : ""));
-      const body = encodeURIComponent(
-        "Name: "+name+"\nCompany: "+company+"\nEmail: "+email+"\nPhone: "+phone+
-        "\nRequirement: "+req+"\nMessage: "+msgVal
-      );
-      const note = $("#formNote");
-      if(note){ note.textContent = "We got your Message"; note.style.color = "var(--primary)"; }
-      window.location.href = "mailto:madhuraatech@gmail.com?subject=" + subject + "&body=" + body;
+      return ok;
+    }
+
+    form.addEventListener("submit", async e=>{
+      e.preventDefault();
+      if(isSubmitting) return;
+      const data = getFormData();
+      if(data.honeypot) return;
+      if(!validateForm(data)) return;
+
+      if(!web3FormsKey){
+        setNote("Email delivery is awaiting Web3Forms configuration (VITE_WEB3FORMS_KEY). Please use Send via WhatsApp or email madhuraatech@gmail.com directly.", "error");
+        return;
+      }
+
+      isSubmitting = true;
+      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
+      setNote("Sending your enquiry...", "");
+
+      try{
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            subject: "Enquiry from " + data.name + (data.company ? " (" + data.company + ")" : ""),
+            from_name: data.name,
+            name: data.name,
+            company: data.company || "N/A",
+            email: data.email,
+            phone: data.phone,
+            requirement: data.requirement || "N/A",
+            message: data.message || "N/A"
+          })
+        });
+        const result = await res.json();
+        if(res.ok && result.success){
+          setNote("Thank you! Your enquiry has been sent to Madhuraa Tech.", "success");
+          form.reset();
+        } else {
+          setNote(result.message || "Unable to send enquiry right now. Please try WhatsApp or email madhuraatech@gmail.com.", "error");
+        }
+      } catch {
+        setNote("Network error while sending enquiry. Please check your connection or use Send via WhatsApp.", "error");
+      } finally {
+        isSubmitting = false;
+        if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = "Send Enquiry"; }
+      }
     });
+
+    if(whatsappBtn){
+      whatsappBtn.addEventListener("click", ()=>{
+        const data = getFormData();
+        if(data.honeypot) return;
+        if(!validateForm(data)) return;
+        const lines = [
+          "Hello Madhuraa Tech,",
+          "I would like to submit an enquiry:",
+          "",
+          "Name: " + data.name,
+          "Company: " + (data.company || "-"),
+          "Email: " + data.email,
+          "Phone: " + data.phone,
+          "Requirement: " + (data.requirement || "-"),
+          "Message: " + (data.message || "-")
+        ];
+        const waUrl = "https://wa.me/919003567679?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        setNote("WhatsApp opened with your prefilled enquiry. Please press Send in WhatsApp to complete.", "success");
+      });
+    }
+
     form.querySelectorAll("input,textarea").forEach(el=>{
       el.addEventListener("input", ()=> setErr(el.id, ""));
     });

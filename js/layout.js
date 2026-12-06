@@ -94,7 +94,7 @@ export function buildFooter(){
        rel="noopener"
        title="Website developed by Gentrobyte AI Labs"
        style="position:relative; display:inline-block; color:inherit; font-weight:600; text-decoration:none; transition:color 0.3s ease;"
-       onmouseover="this.style.color='#149DC2'; this.style.textDecoration='underline'; this.style.textDecorationColor='#149DC2'; this.style.textUnderlineOffset='4px';"
+       onmouseover="this.style.color='#FFD1E6'; this.style.textDecoration='underline'; this.style.textDecorationColor='#FFD1E6'; this.style.textUnderlineOffset='4px';"
        onmouseout="this.style.color='inherit'; this.style.textDecoration='none';">
       Gentrobyte AI Labs
     </a>
@@ -147,7 +147,9 @@ function initHeader(){
     else header.classList.remove("scrolled");
     const top = document.getElementById("toTop");
     if(top){
-      if(window.scrollY > 600) top.classList.add("show");
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const threshold = Math.min(600, Math.max(220, Math.round(maxScroll * 0.5)));
+      if(maxScroll > 220 && window.scrollY > threshold) top.classList.add("show");
       else top.classList.remove("show");
     }
   };
