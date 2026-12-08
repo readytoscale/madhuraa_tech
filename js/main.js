@@ -12,10 +12,10 @@ import { mountLayout } from "./layout.js";
 
   /* ---------- Shared data ---------- */
   const capabilities = [
-    {n:"01", t:"Low Cost Automation", d:"Affordable automation solutions that increase output without heavy capital investment.", icon:"automation"},
-    {n:"02", t:"Special Purpose Machines", d:"Custom SPM built for specific operations with PLC and SCADA integration.", icon:"spm"},
-    {n:"03", t:"Jigs & Fixtures", d:"Precision tooling for repeatable, accurate machining and assembly operations.", icon:"fixture"},
-    {n:"04", t:"Hydraulic & Pneumatic SPM", d:"Hydraulic and pneumatic powered machines with PLC control.", icon:"hydraulic"},
+    {n:"01", t:"Industrial Low Cost Automation", d:"Affordable design and automation solutions that increase output without heavy capital investment.", icon:"automation"},
+    {n:"02", t:"Special Purpose Machines", d:"Custom SPM designed and manufactured for specific operations with PLC and SCADA integration.", icon:"spm"},
+    {n:"03", t:"Jigs & Fixtures", d:"Precision tooling designed and built for repeatable, accurate machining and assembly operations.", icon:"fixture"},
+    {n:"04", t:"Hydraulic & Pneumatic SPM", d:"Hydraulic and pneumatic powered machines designed with PLC control.", icon:"hydraulic"},
     {n:"05", t:"Testing Machines & Data Logging", d:"Functional testing with monitoring, data logging and barcode printing.", icon:"testing"},
     {n:"06", t:"Conveyor Automation", d:"Material handling and conveyor-based assembly line automation.", icon:"conveyor"},
     {n:"07", t:"Machine Redesign & Reconditioning", d:"Upgrading and rebuilding existing machines for extended life and performance.", icon:"rebuild"},
@@ -99,9 +99,10 @@ import { mountLayout } from "./layout.js";
 
   const sisters = [
     {t:"M/s Technolicks", d:"Janatic Pneumatic Dealer — hydraulics, pneumatics, hardware sales & services."},
-    {t:"M/s Surender Industries", d:"Associated engineering and manufacturing support."},
-    {t:"M/s Tool Craft Engineers", d:"Precision tooling and engineering partner."},
-    {t:"M/s Ragul Industries Pvt Ltd", d:"Hosur — extended manufacturing capability."}
+    {t:"M/s Miracle CNC", items:["Heavy VMC","CNC Turning","Wire Cut","Sparking Support"]},
+    {t:"M/s Sivasakthi Engineering", items:["Plastic Rubber Mould","All Die Casting Support"]},
+    {t:"M/s Addition Concept", items:["Press Tool","Pipe Profile Machine","Wire Cut","Press Component Trial Service"]},
+    {t:"M/s Powertech & Excel Auto Product", items:["Laser Cutting","Press Brake","Bending"]}
   ];
 
   const filterCats = ["All","Automation","Testing","Welding","Drilling","Assembly","Pressing","Inspection","Machining"];
@@ -302,7 +303,10 @@ import { mountLayout } from "./layout.js";
       sisters.forEach(s=>{
         const div = document.createElement("div");
         div.className = "sister-card reveal";
-        div.innerHTML = `<h3>${s.t}</h3><p>${s.d}</p>`;
+        const body = Array.isArray(s.items)
+          ? `<ul>${s.items.map(i=>`<li>${i}</li>`).join("")}</ul>`
+          : `<p>${s.d}</p>`;
+        div.innerHTML = `<h3>${s.t}</h3>${body}`;
         sg.appendChild(div);
       });
     }
