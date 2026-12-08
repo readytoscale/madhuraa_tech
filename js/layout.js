@@ -17,6 +17,8 @@ const LOGO_HTML = `<img src="assets/logo/logo.jpg" alt="Madhuraa Tech logo" clas
     <svg viewBox="0 0 48 48" width="44" height="44"><rect x="2" y="2" width="44" height="44" rx="6" fill="#17127A"/><path d="M12 34V14l8 11 8-11v20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="16" r="3" fill="#fff"/></svg>
   </span>`;
 
+const MAILTO_ENQUIRY = "mailto:madhuraatech@gmail.com?subject=Enquiry%20to%20Madhuraa%20Tech&body=Hello%20Madhuraa%20Tech%2C%0A%0AI%20would%20like%20to%20enquire%20about%20your%20engineering%20and%20automation%20solutions.%0A%0ARequirement%3A%20";
+
 export function buildHeader(){
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const links = NAV_ITEMS.map(n =>
@@ -35,7 +37,7 @@ export function buildHeader(){
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <ul class="nav-list">${links}</ul>
       </nav>
-      <a href="contact.html" class="btn btn-primary header-cta">Get in Touch</a>
+      <a href="${MAILTO_ENQUIRY}" class="btn btn-primary header-cta">Get in Touch</a>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
@@ -50,7 +52,7 @@ export function buildFooter(){
       <div class="footer-brand">
         ${LOGO_HTML.replace('class="logo-img"','class="logo-img footer-logo-img"')}
         <p class="footer-name">MADHURAA TECH</p>
-        <p class="footer-tag">Industrial Low Cost Automation. More Output.</p>
+        <p class="footer-tag"><span class="re-green-dark">Industrial Low Cost Automation.</span> More Output.</p>
         <p class="footer-loc">Hosur, Tamil Nadu, India</p>
       </div>
       <nav class="footer-col" aria-label="Quick links">
