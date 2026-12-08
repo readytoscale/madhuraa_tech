@@ -50,7 +50,7 @@ export function buildFooter(){
       <div class="footer-brand">
         ${LOGO_HTML.replace('class="logo-img"','class="logo-img footer-logo-img"')}
         <p class="footer-name">MADHURAA TECH</p>
-        <p class="footer-tag">Simple Automation. More Output.</p>
+        <p class="footer-tag">Industrial Low Cost Automation. More Output.</p>
         <p class="footer-loc">Hosur, Tamil Nadu, India</p>
       </div>
       <nav class="footer-col" aria-label="Quick links">
@@ -78,7 +78,7 @@ export function buildFooter(){
       <div class="footer-col">
         <h4>Contact</h4>
         <p>Hosur, Tamil Nadu</p>
-        <p><a href="tel:04344242577">04344 – 242577</a></p>
+        <p><a href="tel:9626667679">9626667679</a></p>
         <p><a href="tel:9003567679">9003567679</a></p>
         <p><a href="mailto:madhuraatech@gmail.com">madhuraatech@gmail.com</a></p>
       </div>
@@ -113,7 +113,7 @@ export function buildWelcomeModal(){
       <div class="wm-logo">${LOGO_HTML.replace('class="logo-img"','class="logo-img wm-logo-img"')}</div>
       <p class="wm-eyebrow">Welcome to</p>
       <h2 class="wm-title" id="wmTitle">MADHURAA TECH</h2>
-      <p class="wm-slogan">Simple Automation. More Output.</p>
+      <p class="wm-slogan">Industrial Low Cost Automation. More Output.</p>
       <p class="wm-msg">Welcome to Madhuraa Tech. We are ready to support your engineering and automation requirements.</p>
     </div>
   </div>`;
