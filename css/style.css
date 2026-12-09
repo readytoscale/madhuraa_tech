@@ -811,6 +811,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 /* Royal Enfield Heritage Green accents for "Industrial Low Cost Automation" */
 .re-green-dark{color:var(--royal-green-light)}
 .re-green-light{color:var(--royal-green)!important}
+.eyebrow.re-green-eyebrow{
+  color:var(--royal-green-light);
+  background:rgba(31,77,58,.42);
+  border-color:rgba(110,231,183,.45);
+}
 
 @media (max-width:768px){
   .section-window{padding:32px 20px;border-radius:12px}

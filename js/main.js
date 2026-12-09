@@ -102,7 +102,8 @@ import { mountLayout } from "./layout.js";
     {t:"M/s Miracle CNC", items:["Heavy VMC","CNC Turning","Wire Cut","Sparking Support"]},
     {t:"M/s Sivasakthi Engineering", items:["Plastic Rubber Mould","All Die Casting Support"]},
     {t:"M/s Addition Concept", items:["Press Tool","Pipe Profile Machine","Wire Cut","Press Component Trial Service"]},
-    {t:"M/s Powertech & Excel Auto Product", items:["Laser Cutting","Press Brake","Bending"]}
+    {t:"M/s Powertech & Excel Auto Product", items:["Laser Cutting","Press Brake","Bending"]},
+    {t:"Sri Sai Automation", items:["PLC","SCADA"]}
   ];
 
   const filterCats = ["All","Automation","Testing","Welding","Drilling","Assembly","Pressing","Inspection","Machining"];
