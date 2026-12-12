@@ -52,7 +52,7 @@ export function buildFooter(){
       <div class="footer-brand">
         ${LOGO_HTML.replace('class="logo-img"','class="logo-img footer-logo-img"')}
         <p class="footer-name">MADHURAA TECH</p>
-        <p class="footer-tag"><span class="re-green-dark">Industrial Low Cost Automation.</span> More Output.</p>
+        <p class="footer-tag">Industrial Low Cost Automation. More Output.</p>
         <p class="footer-loc">Hosur, Tamil Nadu, India</p>
       </div>
       <nav class="footer-col" aria-label="Quick links">
