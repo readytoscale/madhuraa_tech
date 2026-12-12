@@ -103,7 +103,7 @@ import { mountLayout } from "./layout.js";
     {t:"M/s Sivasakthi Engineering", items:["Plastic Rubber Mould","All Die Casting Support"]},
     {t:"M/s Addition Concept", items:["Press Tool","Pipe Profile Machine","Wire Cut","Press Component Trial Service"]},
     {t:"M/s Powertech & Excel Auto Product", items:["Laser Cutting","Press Brake","Bending"]},
-    {t:"Sri Sai Automation", items:["PLC","SCADA"]}
+    {t:"Sri Sai Automation", items:["PLC","SCADA"], cardClass:"card-lavender"}
   ];
 
   const filterCats = ["All","Automation","Testing","Welding","Drilling","Assembly","Pressing","Inspection","Machining"];
@@ -188,11 +188,10 @@ import { mountLayout } from "./layout.js";
     const capGrid = $("#homeCapGrid");
     if(capGrid){
       capGrid.innerHTML = "";
-      capabilities.slice(0,4).forEach((c, idx)=>{
+      capabilities.slice(0,4).forEach(c=>{
         const a = document.createElement("article");
         a.className = "cap-card reveal";
-        const titleHtml = idx === 0 ? `<h3 class="re-green-light">${c.t}</h3>` : `<h3>${c.t}</h3>`;
-        a.innerHTML = `<div class="cap-num">${c.n}</div><div class="cap-icon">${icons[c.icon]||icons.tech}</div>${titleHtml}<p>${c.d}</p>`;
+        a.innerHTML = `<div class="cap-num">${c.n}</div><div class="cap-icon">${icons[c.icon]||icons.tech}</div><h3>${c.t}</h3><p>${c.d}</p>`;
         capGrid.appendChild(a);
       });
     }
@@ -251,11 +250,10 @@ import { mountLayout } from "./layout.js";
     const capGrid = $("#capGrid");
     if(capGrid){
       capGrid.innerHTML = "";
-      capabilities.forEach((c, idx)=>{
+      capabilities.forEach(c=>{
         const a = document.createElement("article");
         a.className = "cap-card reveal";
-        const titleHtml = idx === 0 ? `<h3 class="re-green-light">${c.t}</h3>` : `<h3>${c.t}</h3>`;
-        a.innerHTML = `<div class="cap-num">${c.n}</div><div class="cap-icon">${icons[c.icon]||icons.tech}</div>${titleHtml}<p>${c.d}</p>`;
+        a.innerHTML = `<div class="cap-num">${c.n}</div><div class="cap-icon">${icons[c.icon]||icons.tech}</div><h3>${c.t}</h3><p>${c.d}</p>`;
         capGrid.appendChild(a);
       });
     }
@@ -305,7 +303,7 @@ import { mountLayout } from "./layout.js";
       sg.innerHTML = "";
       sisters.forEach(s=>{
         const div = document.createElement("div");
-        div.className = "sister-card reveal";
+        div.className = "sister-card reveal" + (s.cardClass ? " " + s.cardClass : "");
         const body = Array.isArray(s.items)
           ? `<ul>${s.items.map(i=>`<li>${i}</li>`).join("")}</ul>`
           : `<p>${s.d}</p>`;
