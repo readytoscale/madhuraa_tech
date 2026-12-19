@@ -156,7 +156,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .page-banner .grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(15,23,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
 .page-banner-inner{position:relative;text-align:center;max-width:760px;margin:0 auto}
 .page-banner .eyebrow{color:#FFFFFF;background:rgba(15,23,42,.85);border-color:rgba(15,23,42,.9)}
-.page-banner h1{display:inline-block;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.025em;margin:12px auto 16px;padding:14px 26px;border-radius:var(--radius);background:linear-gradient(135deg,var(--footer-bg-top),var(--footer-bg-bottom));border:1px solid rgba(184,59,120,.5);box-shadow:0 10px 26px rgba(82,17,52,.24);color:#FFFFFF}
+.page-banner h1{display:inline-block;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.025em;margin:12px auto 16px;padding:14px 26px;border-radius:var(--radius);background:var(--win-3);border:1px solid rgba(184,59,120,.38);box-shadow:0 8px 22px rgba(15,23,42,.12);color:#0F172A}
 .page-banner p{color:#1E293B;font-size:1.08rem;font-weight:500}
 
 /* ---------- View more link ---------- */
@@ -177,7 +177,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero-copy{max-width:560px}
 .hero .eyebrow.re-green-eyebrow{color:#FFFFFF;background:rgba(15,23,42,.85);border-color:rgba(15,23,42,.9)}
-.hero-title{display:inline-block;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;line-height:1.1;letter-spacing:-.025em;margin:18px 0 22px;padding:16px 24px;border-radius:var(--radius);background:linear-gradient(135deg,var(--footer-bg-top),var(--footer-bg-bottom));border:1px solid rgba(184,59,120,.5);box-shadow:0 10px 26px rgba(82,17,52,.24);color:#FFFFFF}
+.hero-title{display:inline-block;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;margin:18px 0 22px;padding:22px 30px;border-radius:var(--radius);background:var(--win-3);border:1px solid rgba(184,59,120,.38);box-shadow:0 8px 22px rgba(15,23,42,.12);color:#0F172A}
+.hero-title.hero-strength-title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.85rem,3.8vw,3rem);min-height:190px;max-width:560px;width:100%;padding:22px 24px}
 .hero-desc{font-size:1.1rem;color:#1E293B;max-width:520px;margin-bottom:30px;font-weight:500}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .hero .btn-ghost{background:rgba(15,23,42,.85);color:#FFFFFF;border-color:#0F172A}
@@ -454,6 +455,12 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 #capGrid .cap-card:nth-child(6) .cap-num,
 #capGrid .cap-card:nth-child(6) .cap-icon{color:#1E3A8A}
 #capGrid .cap-card:nth-child(6)::before{background:#1E3A8A}
+
+/* Swap Jigs & Fixtures (card 3) and Hydraulic & Pneumatic SPM (card 4) colours */
+#homeCapGrid .cap-card:nth-child(3),
+#capGrid .cap-card:nth-child(3){background:var(--win-4);border-color:rgba(105,105,180,.4)}
+#homeCapGrid .cap-card:nth-child(4),
+#capGrid .cap-card:nth-child(4){background:var(--win-3);border-color:rgba(180,85,130,.4)}
 
 /* ---------- Projects ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px}
@@ -750,7 +757,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .section-window--light .section-head h2,
 .section-window--light .intro-copy h2,
 .section-window--light .founder-bio h2,
-.section-window--light .founder-name{color:#0F172A}
+.section-window--light .founder-name,
+.section-window--light .contact-info h2{color:#0F172A}
 .section-window--light .section-head p,
 .section-window--light .intro-copy p,
 .section-window--light .founder-bio p,
@@ -806,14 +814,15 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 .section-window--8{background:var(--win-8);border-color:rgba(190,85,60,.38)}
 .section-window--9{background:var(--win-9);border-color:rgba(147,180,255,.45)}
 
-.section-window--9 .contact-list li{border-bottom-color:rgba(255,255,255,.24)}
-.section-window--9 .contact-list span{color:rgba(255,255,255,.86)}
-.section-window--9 .contact-list a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
-.section-window--9 .btn-outline{color:#FFFFFF;border-color:rgba(255,255,255,.7);background:rgba(6,16,31,.22)}
-.section-window--9 .btn-outline:hover{background:#FFFFFF;color:#1E3A8A;border-color:#FFFFFF}
-.section-window--9 .company-block{background:var(--win-3);border-color:rgba(184,59,120,.45);border-left:4px solid var(--footer-bg-top);color:#0F172A}
-.section-window--9 .company-block .co-name{color:#0F172A}
-.section-window--9 .company-block .co-addr{color:#1E293B}
+.contact-window .contact-list li{border-bottom-color:rgba(15,23,42,.18)}
+.contact-window .contact-list span{color:#1E293B}
+.contact-window .contact-list a{color:#1E3A8A;text-decoration:underline;text-underline-offset:3px}
+.contact-window .btn-outline{color:#0F172A;border-color:#0F172A;background:rgba(255,255,255,.55)}
+.contact-window .btn-outline:hover{background:#0F172A;color:#FFFFFF;border-color:#0F172A}
+.contact-window .company-block{background:#FFFFFF;border-color:rgba(15,23,42,.18);border-left:5px solid var(--primary);color:#0F172A;padding:28px;box-shadow:0 8px 24px rgba(6,16,31,.16)}
+.contact-window .company-block .co-name{color:#0F172A;font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.contact-window .company-block p{font-size:1.05rem;font-weight:700;color:#1E293B}
+.contact-window .company-block .co-addr{color:#0F172A;font-size:1.15rem;font-weight:700;line-height:1.65;margin-top:12px}
 
 /* Royal Enfield Heritage Green accents for "Industrial Low Cost Automation" */
 .re-green-dark{color:var(--royal-green-light)}
